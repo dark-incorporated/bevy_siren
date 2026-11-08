@@ -412,7 +412,8 @@ impl MusicState {
 }
 
 /// Marks a voice the music plugin adopted, so [`move_layers`] finds it by layer rather than by cue name.
-#[derive(Component, Clone, Debug, PartialEq)]
+#[derive(Component, Clone, Debug, PartialEq, Reflect)]
+#[reflect(Component)]
 pub struct MusicVoice {
     /// The layer it plays.
     pub layer: String,

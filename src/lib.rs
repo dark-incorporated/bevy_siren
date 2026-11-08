@@ -130,12 +130,18 @@ pub use sounds::SirenSounds;
 ///
 /// A host that needs to slot its own work between them does it by set: `before(Choose)` to decide what to play,
 /// `after(Play)` to react to what did, `after(Mix)` to read a mix that has settled.
+///
+/// This is every system the crate adds, so the sets are also its root: a host that orders or gates the crate as a whole
+/// names all four.
 #[derive(SystemSet, Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum SirenSystems {
     /// Decide what to play: the music plugin's layer changes, a game's own ambience logic.
     Choose,
     /// Turn requests into voices or refusals.
     Play,
+    /// The music plugin's reaction to this frame's plays: adopting its layers' voices and arming its stingers' ducks,
+    /// after the plays are answered and before the mix reads them.
+    Adopt,
     /// Bus levels, ducks, every voice's volume, and the retiring of finished voices.
     Mix,
 }
@@ -183,7 +189,19 @@ impl Plugin for SirenPlugin {
             .add_message::<Refused>()
             .add_message::<StopVoice>()
             .add_message::<StopCue>()
-            .configure_sets(Update, (SirenSystems::Choose, SirenSystems::Play, SirenSystems::Mix).chain())
+            .configure_sets(
+                Update,
+                (SirenSystems::Choose, SirenSystems::Play, SirenSystems::Adopt, SirenSystems::Mix).chain(),
+            )
+            .register_type::<SirenSettings>()
+            .register_type::<Voice>()
+            .register_type::<Stopping>()
+            .register_type::<mix::Applied>()
+            .register_type::<Compensation>()
+            .register_type::<VoiceOwner>()
+            .register_type::<Samples>()
+            .register_type::<MixerVoice>()
+            .register_type::<Completes>()
             .add_systems(
                 Update,
                 (
@@ -206,6 +224,10 @@ impl Plugin for SirenPlugin {
                 ),
             );
 
+        #[cfg(feature = "semantic")]
+        app.init_resource::<semantic::reverb::ReverbSettings>()
+            .register_type::<semantic::reverb::ReverbSettings>();
+
         #[cfg(feature = "mixer")]
         if let Some(backend) = crate::mixer::MixerBackend::open() {
             app.insert_resource(Output(Box::new(backend)));
@@ -216,18 +238,22 @@ impl Plugin for SirenPlugin {
 
 impl Plugin for MusicPlugin {
     fn build(&self, app: &mut App) {
-        app.init_resource::<MusicState>().add_message::<MusicLayers>().add_message::<Stinger>().add_systems(
-            Update,
-            (
-                music::start_layers.in_set(SirenSystems::Choose),
-                music::adopt_layers.after(SirenSystems::Play).before(SirenSystems::Mix),
-                // A stinger's duck is armed when its play is answered, and before the mix reads the clock, so the dip
-                // lands on the frame the stinger fires rather than a frame later.
-                music::arm_stinger_ducks.after(SirenSystems::Play).before(SirenSystems::Mix),
-                music::move_layers.in_set(SirenSystems::Mix).before(mix::update_mix),
-                music::play_stingers.in_set(SirenSystems::Choose),
-            ),
-        );
+        app.init_resource::<MusicState>()
+            .register_type::<MusicVoice>()
+            .add_message::<MusicLayers>()
+            .add_message::<Stinger>()
+            .add_systems(
+                Update,
+                (
+                    music::start_layers.in_set(SirenSystems::Choose),
+                    music::adopt_layers.in_set(SirenSystems::Adopt),
+                    // A stinger's duck is armed when its play is answered, and before the mix reads the clock, so the dip
+                    // lands on the frame the stinger fires rather than a frame later.
+                    music::arm_stinger_ducks.in_set(SirenSystems::Adopt),
+                    music::move_layers.in_set(SirenSystems::Mix).before(mix::update_mix),
+                    music::play_stingers.in_set(SirenSystems::Choose),
+                ),
+            );
     }
 }
 

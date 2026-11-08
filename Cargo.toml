@@ -172,5 +172,5 @@ rodio = { version = "0.22", default-features = false, features = ["playback", "w
 # **Tests and examples only.** `wav` is the format the examples synthesise, and the full umbrella here
 # cannot reach a consumer's dependency graph. `tests/leaf.rs` reads `[dependencies]` only, deliberately.
 [dev-dependencies]
-bevy = { version = "0.20.0", features = ["wav"] }
+bevy = { version = "0.20.0", features = ["wav", "debug"] } # `debug` gives systems their full names for `tests/machine_plate.rs`
 ron = "0.12"

@@ -12,6 +12,7 @@ mod failed_load;
 mod helpers;
 mod leaf;
 mod library;
+mod machine_plate;
 mod mix;
 #[cfg(feature = "mixer")]
 mod mixer;

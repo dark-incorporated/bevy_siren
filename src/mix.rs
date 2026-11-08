@@ -45,9 +45,11 @@ pub const UNSTEALABLE_PRIORITY: u8 = 180;
 /// This is a [`Resource`] a game can insert, and — with the `serde` feature — a file it ships, because every
 /// field is plain data with a default. The Dark Factory edits the crate's own type in
 /// `<project>/family/bevy_siren.ron`; there is no second schema.
-#[derive(Resource, Clone, Debug, PartialEq)]
+#[derive(Resource, Clone, Debug, PartialEq, Reflect)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-#[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
+#[cfg_attr(feature = "serde", serde(default, deny_unknown_fields))]
+#[reflect(Resource, Default)]
+#[cfg_attr(feature = "serde", reflect(Serialize, Deserialize))]
 pub struct SirenSettings {
     /// The master level, applied after every bus.
     #[cfg_attr(feature = "serde", serde(default))]
@@ -303,7 +305,7 @@ impl Default for SirenSettings {
 }
 
 /// One bus: its level, its mute, and how many voices it may sound.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Reflect)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct BusLevel {
@@ -347,7 +349,7 @@ impl BusLevel {
 
 /// One duck: a voice starting on `source` lowers `target` by `by_db` for `hold_s`, then lets it recover
 /// over `fade_s`.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq, Reflect)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
 pub struct Duck {
@@ -625,7 +627,8 @@ impl DuckClock {
 /// The fade is what keeps a stolen voice from clicking. A stopping voice no longer counts against the
 /// voice budget — the request that stole it proceeds in the same frame — but it is still audible for
 /// [`DEFAULT_FADE_S`](crate::model::DEFAULT_FADE_S).
-#[derive(Component, Clone, Debug, PartialEq)]
+#[derive(Component, Clone, Debug, PartialEq, Reflect)]
+#[reflect(Component)]
 pub struct Stopping {
     /// When the stop was asked for, on real time.
     pub since_s: f64,
@@ -667,7 +670,8 @@ pub type EndedVoice<'a> = (
 );
 
 /// The last gain written into a voice's sink, so the mix writes only when a value moved.
-#[derive(Component, Clone, Copy, Debug, PartialEq)]
+#[derive(Component, Clone, Copy, Debug, PartialEq, Reflect)]
+#[reflect(Component)]
 pub struct Applied {
     /// The dB last written.
     pub db: f32,

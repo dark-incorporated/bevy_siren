@@ -44,12 +44,18 @@
 //!   and it is why this signal is **not** in the default weights until its discrimination is measured — see
 //!   [`DISCRIMINATION_MEASURED`].
 
+use bevy::prelude::{Reflect, ReflectDefault, ReflectResource, Resource};
+#[cfg(feature = "serde")]
+use bevy::prelude::{ReflectDeserialize, ReflectSerialize};
+
 use super::analysis::spectra;
 
 /// **The windows the estimate is taken over**, on a serde type because a rate and a threshold both are.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Resource, Debug, Clone, Copy, PartialEq, Reflect)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(default, deny_unknown_fields))]
+#[reflect(Resource, Default)]
+#[cfg_attr(feature = "serde", reflect(Serialize, Deserialize))]
 pub struct ReverbSettings {
     /// The boundary between *early* and *late*, in seconds.
     ///

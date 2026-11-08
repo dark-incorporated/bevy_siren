@@ -211,7 +211,8 @@ impl std::fmt::Display for Refusal {
 ///
 /// **The cue's identity is here, not in the audio crate.** A test with no audio device still sees which
 /// cue played, which variant, on which bus, at what gain — everything a decision consists of.
-#[derive(Component, Clone, Debug, PartialEq)]
+#[derive(Component, Clone, Debug, PartialEq, Reflect)]
+#[reflect(Component)]
 pub struct Voice {
     /// The cue that was played.
     pub cue: String,
@@ -237,7 +238,8 @@ pub struct Voice {
 /// What the audio backend adds to a spatial voice's own gain: the panner's distance law, divided out so a
 /// cue's [`Attenuation`](crate::cue::Attenuation) is the one a project writes and the backend's stereo
 /// placement is kept.
-#[derive(Component, Clone, Copy, Debug, PartialEq)]
+#[derive(Component, Clone, Copy, Debug, PartialEq, Reflect)]
+#[reflect(Component)]
 pub struct Compensation {
     /// The dB to add to the voice's own gain.
     pub db: f32,
@@ -247,18 +249,21 @@ pub struct Compensation {
 ///
 /// **Not a parent.** The voice is not a `ChildOf` of its owner: no hierarchy hook runs (it panicked for an owner not spawned yet), no transform is inherited (`Play::at` is a *world* position), and a game that despawns the voice is not blamed on the owner.
 /// A placed voice on Bevy's path follows its owner's `GlobalTransform` instead; see the `owner` module. To move a voice yourself, give it no owner.
-#[derive(Component, Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Component, Clone, Copy, Debug, PartialEq, Eq, Reflect)]
+#[reflect(Component)]
 pub struct VoiceOwner(pub Entity);
 
 /// The sample a voice plays, so whichever backend owns playback can start it — Bevy through the `AudioPlayer`
 /// spawned beside it, the crate's mixer through [`start_pending`](crate::playback::start_pending) once the bytes
 /// are loaded.
-#[derive(Component, Clone, Debug)]
+#[derive(Component, Clone, Debug, Reflect)]
+#[reflect(Component)]
 pub struct Samples(pub Handle<AudioSource>);
 
 /// The index of a voice inside the crate's own mixer's bus track. Inserted only when that mixer owns
 /// playback; the type is always here so a query can name it either way.
-#[derive(Component, Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Component, Clone, Copy, Debug, PartialEq, Eq, Reflect)]
+#[reflect(Component)]
 pub struct MixerVoice(pub usize);
 
 /// The mixer has reported this voice's sample ended.
@@ -266,7 +271,8 @@ pub struct MixerVoice(pub usize);
 /// With Bevy's backend a once-voice's end is `AudioSink::empty`; with the crate's own there is no sink, so the
 /// mixer's player empty is recorded here. [`Voice`] carries no such flag: the sample's end is not one of the
 /// crate's decisions.
-#[derive(Component, Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Component, Clone, Copy, Debug, Default, PartialEq, Eq, Reflect)]
+#[reflect(Component, Default)]
 pub struct Completes {
     done: bool,
 }

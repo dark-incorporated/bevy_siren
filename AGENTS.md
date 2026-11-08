@@ -82,7 +82,7 @@ every Bevy feature and a hole in its own `[dependencies]` list cannot fail.
   model, no network in CI). `golden/<set>/baseline.txt` is what a ranking change is measured against, and a hit@1 change under about eight
   points is inside what re-encoding the same clips does. **A new set is a directory of `golden/` plus its fetch tool**, and a test fails
   for a set that has neither.
-- `src/lib.rs` — the plugins, `SirenSystems::{Choose, Play, Mix}`, the re-exports, the quick start doctest.
+- `src/lib.rs` — the plugins, `SirenSystems::{Choose, Play, Adopt, Mix}`, the re-exports, the quick start doctest.
 
 ## The loop, as a skill
 

@@ -5,6 +5,14 @@ and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+Meets the family's machine plate (`dark-incorporated/.github/docs/STYLE.md`):
+
+### Added
+
+- `SirenSystems::Adopt`: the music plugin's `adopt_layers` and `arm_stinger_ducks`, which were ordered `after(Play).before(Mix)` and in no set, are in it, between `Play` and `Mix`. Every system the crate adds is now in `SirenSystems`.
+- `SirenSettings` (and, with `semantic`, `ReverbSettings`, now a `Resource` initialised by `SirenPlugin`) derive `Reflect` with `reflect(Resource, Default)` and, with `serde`, `reflect(Serialize, Deserialize)`; `BusLevel`, `Duck` and `Mode` derive `Reflect`. The public components (`Voice`, `Stopping`, `Applied`, `Compensation`, `VoiceOwner`, `Samples`, `MixerVoice`, `Completes`, `MusicVoice`) derive `Reflect` with `reflect(Component)` and are registered.
+- `tests/machine_plate.rs`.
+
 ### Fixed
 
 - **A refusal a project authored wrong was silent on the console unless the game printed the log itself, so a misspelt cue name, a bus the mix table does not have, a key with no handle or a cue with no sounds left a game with no sound and no line.** Measured in `docs/loop/runs/2026-11-04-123/`: ten refusal classes, and **ten silent consoles** — the crate wrote the sentence into `Refused` and `SirenLog` and printed nothing (`src/log.rs`'s rule: *"A crate that prints is a crate a game cannot silence"*). A game that reads neither — the ordinary game — learned nothing. `UnknownCue`, `NoSounds`, `MissingSound` and `UnknownBus` now print **once per cue and reason per frame** as a `warn!` whose target is `bevy_siren`, with the cue's name and the log's own sentence:
