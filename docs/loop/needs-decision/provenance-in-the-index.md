@@ -1,6 +1,6 @@
 # Where per-asset provenance lives, and how a result reports it
 
-- **Issue:** [#14](https://github.com/bevy-coven/bevy_siren/issues/14)
+- **Issue:** [#14](https://github.com/dark-incorporated/bevy_siren/issues/14)
 - **Status:** recommends, does not decide
 - **Depends on:** ADR 0004 (the store), ADR 0005 (the licence audit)
 

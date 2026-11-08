@@ -1,6 +1,6 @@
 # Iteration 81 — research: incremental indexing, and what identity costs
 
-The item is [#16](https://github.com/bevy-coven/bevy_siren/issues/16): *"Incremental indexing keyed by content hash."*
+The item is [#16](https://github.com/dark-incorporated/bevy_siren/issues/16): *"Incremental indexing keyed by content hash."*
 p0, unblocked (#11 and #15 both closed), blocks #36.
 
 ## Sources

@@ -1,6 +1,6 @@
 # Iteration 90 — research: hard filters, and the invariant that makes them safe
 
-The item is [#27](https://github.com/bevy-coven/bevy_siren/issues/27). It is **blocked** by #24 (tempo) and #25 (key),
+The item is [#27](https://github.com/dark-incorporated/bevy_siren/issues/27). It is **blocked** by #24 (tempo) and #25 (key),
 both still open — so this iteration builds the two rules the crate can actually judge, and the tempo and key rules
 correctly do nothing because their features are unknown.
 

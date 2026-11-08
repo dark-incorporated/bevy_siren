@@ -2,7 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-03
-- **Issue:** [#7](https://github.com/bevy-coven/bevy_siren/issues/7)
+- **Issue:** [#7](https://github.com/dark-incorporated/bevy_siren/issues/7)
 - **Supersedes:** nothing. **Depends on:** [0002](0002-inference-runtime.md)
 
 ## The question

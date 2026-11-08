@@ -494,7 +494,7 @@ impl CueTable {
         ron::from_str(text).map_err(|e| format!("the cue table does not parse: {e}"))
     }
 
-    /// The table written as RON, the form the Cauldron edits in `<project>/family/bevy_siren.ron`.
+    /// The table written as RON, the form the Dark Factory edits in `<project>/family/bevy_siren.ron`.
     #[cfg(feature = "serde")]
     pub fn to_ron(&self) -> Result<String, String> {
         ron::ser::to_string_pretty(self, ron::ser::PrettyConfig::default())

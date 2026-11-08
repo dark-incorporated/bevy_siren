@@ -93,7 +93,7 @@ the music swelled back underneath it.
 
 ## Editing the score
 
-A `MusicScore` is a resource, so a project (or the Cauldron) may change it while it plays. The layers are **voices**, and
+A `MusicScore` is a resource, so a project (or the Dark Factory) may change it while it plays. The layers are **voices**, and
 they follow the score:
 
 - **adding** a layer starts its stem;

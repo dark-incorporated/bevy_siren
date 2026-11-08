@@ -2,7 +2,7 @@
 
 ## The item
 
-[#5](https://github.com/bevy-coven/bevy_siren/issues/5): *"ADR: vector index and metadata store."* **p0**, **blocked by
+[#5](https://github.com/dark-incorporated/bevy_siren/issues/5): *"ADR: vector index and metadata store."* **p0**, **blocked by
 nothing**, blocks **#10** and **#15**. It is a document, which is the only kind of work this machine could finish: the
 volume was at **148–449 MB free** and even a 7 KB `write` failed once with `ENOSPC`.
 

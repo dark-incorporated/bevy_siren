@@ -1,6 +1,6 @@
 # Where per-asset loudness lives in the index
 
-- **Issue:** [#21](https://github.com/bevy-coven/bevy_siren/issues/21), criterion *"both values are visible per asset
+- **Issue:** [#21](https://github.com/dark-incorporated/bevy_siren/issues/21), criterion *"both values are visible per asset
   and survive an index round trip"*
 - **Status:** recommends, does not decide
 

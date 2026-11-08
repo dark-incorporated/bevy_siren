@@ -2,9 +2,9 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-03
-- **Issue:** [#5](https://github.com/bevy-coven/bevy_siren/issues/5)
-- **Blocks:** [#10](https://github.com/bevy-coven/bevy_siren/issues/10),
-  [#15](https://github.com/bevy-coven/bevy_siren/issues/15)
+- **Issue:** [#5](https://github.com/dark-incorporated/bevy_siren/issues/5)
+- **Blocks:** [#10](https://github.com/dark-incorporated/bevy_siren/issues/10),
+  [#15](https://github.com/dark-incorporated/bevy_siren/issues/15)
 - **Evidence:** [`loop/runs/2026-11-03-79/research.md`](../../loop/runs/2026-11-03-79/research.md)
 
 ## The question

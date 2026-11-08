@@ -2,12 +2,12 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-03
-- **Issue:** [#4](https://github.com/bevy-coven/bevy_siren/issues/4)
-- **Blocks:** [#21](https://github.com/bevy-coven/bevy_siren/issues/21),
-  [#22](https://github.com/bevy-coven/bevy_siren/issues/22),
-  [#23](https://github.com/bevy-coven/bevy_siren/issues/23),
-  [#24](https://github.com/bevy-coven/bevy_siren/issues/24),
-  [#25](https://github.com/bevy-coven/bevy_siren/issues/25)
+- **Issue:** [#4](https://github.com/dark-incorporated/bevy_siren/issues/4)
+- **Blocks:** [#21](https://github.com/dark-incorporated/bevy_siren/issues/21),
+  [#22](https://github.com/dark-incorporated/bevy_siren/issues/22),
+  [#23](https://github.com/dark-incorporated/bevy_siren/issues/23),
+  [#24](https://github.com/dark-incorporated/bevy_siren/issues/24),
+  [#25](https://github.com/dark-incorporated/bevy_siren/issues/25)
 - **Evidence:** [`loop/runs/2026-11-03-77/research.md`](../../loop/runs/2026-11-03-77/research.md)
 
 ## The question

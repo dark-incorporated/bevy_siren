@@ -30,7 +30,7 @@ use crate::play::{Play, Played, Refusal, Refused, Voice};
 
 /// A music score: the layers a track is made of, and its tempo.
 ///
-/// With the `serde` feature this is a file a project ships and the Cauldron edits, beside the cue table.
+/// With the `serde` feature this is a file a project ships and the Dark Factory edits, beside the cue table.
 #[derive(Resource, Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg_attr(feature = "serde", serde(deny_unknown_fields))]
@@ -170,7 +170,7 @@ impl MusicScore {
 }
 
 impl MusicScore {
-    /// The score read from RON: the file a project ships and the Cauldron edits.
+    /// The score read from RON: the file a project ships and the Dark Factory edits.
     #[cfg(feature = "serde")]
     pub fn from_ron(text: &str) -> Result<Self, String> {
         ron::from_str(text).map_err(|e| format!("the music score does not parse: {e}"))
@@ -451,7 +451,7 @@ pub fn start_layers(
     state.score = Some(score.clone());
 
     // **A layer's voice belongs to the score's layer, and follows it.** A score is a resource a project and the
-    // Cauldron edit, and this system used to only ever *add* layers: a layer that left the score kept a looping voice
+    // Dark Factory edit, and this system used to only ever *add* layers: a layer that left the score kept a looping voice
     // playing forever, ownerless (`retire_voices` skips loops by design), and a layer retargeted to a new cue kept the
     // **old** sample while the new one never started. Both disagree with the score in silence.
     //
@@ -709,7 +709,7 @@ pub fn move_layers(
             tempo,
         });
     }
-    // **A queued change follows the score's tempo.** A `MusicScore` is a resource a project and the Cauldron edit, and a
+    // **A queued change follows the score's tempo.** A `MusicScore` is a resource a project and the Dark Factory edit, and a
     // tempo change while a `NextBar` change waits made it land mid-bar: queued at 160 bpm for 1.5 s, fired at 1.5 s after
     // the score said 80, where the bar is 3.0 s. Re-quantise against the current tempo, keeping the same boundary kind,
     // and never move it **earlier** than the frame that is reading it.

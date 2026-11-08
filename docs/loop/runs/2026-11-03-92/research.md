@@ -1,6 +1,6 @@
 # Iteration 92 — research: key detection, and an ADR's assumption disproved
 
-The item is [#25](https://github.com/bevy-coven/bevy_siren/issues/25). ADR 0003 **declared key out of scope** on the
+The item is [#25](https://github.com/dark-incorporated/bevy_siren/issues/25). ADR 0003 **declared key out of scope** on the
 grounds that a detector would be *"wrong 40 % of the time"* and would make `#27` penalise the right track. That 40 % was
 never measured. This iteration measures it.
 

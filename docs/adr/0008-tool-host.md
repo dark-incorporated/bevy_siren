@@ -2,7 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-03
-- **Issue:** [#28](https://github.com/bevy-coven/bevy_siren/issues/28)
+- **Issue:** [#28](https://github.com/dark-incorporated/bevy_siren/issues/28)
 - **Supersedes:** nothing. **Depends on:** [0006](0006-plugin-and-tool-server.md), [0007](0007-tool-surface.md)
 
 ## The question

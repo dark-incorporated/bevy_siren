@@ -2560,7 +2560,7 @@ examples all died in `ld: write() failed, errno=28` or `rustc-LLVM ERROR: IO fai
 deps bought ~1.3–1.7 GB per attempt, which the next link consumed. **Third iteration in a row the disk has cost** —
 recorded as its own blocker below.
 
-**Two items, in dependency order.** [#4](https://github.com/bevy-coven/bevy_siren/issues/4) is p0, blocks #21–#25, and
+**Two items, in dependency order.** [#4](https://github.com/dark-incorporated/bevy_siren/issues/4) is p0, blocks #21–#25, and
 is a document the disk cannot block — so it went first. Then the issue it unblocked.
 
 **#4 closed: ADR 0003, `docs/adr/0003-acoustic-features.md`.** All six features are Rust; no sidecar is built. The
@@ -7681,7 +7681,7 @@ tag `v0.1.0` is pushed at `8e14231`. `docs.rs/bevy_siren/0.1.0/bevy_siren/` answ
 few minutes of the upload, and the bare crate URL lags that by one more sync. The README's own image URLs answer 200.
 
 **CI.** Two things were wrong, and neither was the code. Every sibling repo has a self-hosted runner registered and
-this new one had none, so GitHub had nowhere to run; the runner is now deployed (`bevy-coven/bevy_siren 1` in
+this new one had none, so GitHub had nowhere to run; the runner is now deployed (`dark-incorporated/bevy_siren 1` in
 `home-cloud/gh-runners/repos.txt`, `deploy.sh`, `big-s1 online`). And `run: cargo test … readme::` is **not valid
 YAML** — unquoted, `readme::` parses as a mapping and GitHub rejects the whole workflow, which is why every run still
 failed in 0 seconds with no job even with a runner present. Quoted, it is a string. Run 41527805041 is the first real

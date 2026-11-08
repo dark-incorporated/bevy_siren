@@ -1,6 +1,6 @@
 # Key detection ships — but the 100 % is on synthetic material
 
-- **Issue:** [#25](https://github.com/bevy-coven/bevy_siren/issues/25)
+- **Issue:** [#25](https://github.com/dark-incorporated/bevy_siren/issues/25)
 - **Status:** records a measurement and a recommendation; the detector is **built and tested**
 
 ## What ADR 0003 said

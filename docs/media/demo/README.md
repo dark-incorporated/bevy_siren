@@ -69,7 +69,7 @@ ffmpeg -nostats -i docs/media/demo/tour.mp4 -af ebur128=peak=true -f null - 2>&1
 | `[▶ play](…/tour.mp4)` | a link — **works** |
 
 And the MIME type matters: `raw.githubusercontent.com` serves an `.mp4` as `application/octet-stream` (a download), while
-`cdn.jsdelivr.net/gh/bevy-coven/bevy_siren@main/…/tour.mp4` answers **`video/mp4`** (measured: 200, byte-identical to the
+`cdn.jsdelivr.net/gh/dark-incorporated/bevy_siren@main/…/tour.mp4` answers **`video/mp4`** (measured: 200, byte-identical to the
 committed file), so a browser plays it in place. The one form GitHub renders *with* a player is a `user-attachments`
 upload, whose endpoint refuses a token (422 to this repository's token); if the tour is ever uploaded there, its URL
 replaces the link and the poster's `<img>` in one line.

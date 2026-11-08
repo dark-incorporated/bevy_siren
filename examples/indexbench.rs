@@ -20,7 +20,7 @@
 //!
 //! The ratio of the two is what identifies the bound, which is [#36]'s third acceptance criterion.
 //!
-//! [#36]: https://github.com/bevy-coven/bevy_siren/issues/36
+//! [#36]: https://github.com/dark-incorporated/bevy_siren/issues/36
 use std::io::Write;
 use std::path::PathBuf;
 use std::time::Instant;

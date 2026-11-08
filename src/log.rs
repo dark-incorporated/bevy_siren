@@ -1,4 +1,4 @@
-//! **What happened, for the Cauldron's audio panel and for an agent reading the game.**
+//! **What happened, for the Dark Factory's audio panel and for an agent reading the game.**
 //!
 //! A ring buffer, not a log file: the last [`SirenLog::CAPACITY`] decisions, each with the real time it
 //! happened. A panel shows the tail; a test asserts the head; an agent that asks "why is the music quiet"

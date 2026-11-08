@@ -809,7 +809,7 @@ fn a_default_table_reports_nothing() {
 /// A project that lists its own buses in `SirenSettings::buses` is fully supported — `answer`'s `UnknownBus` check,
 /// `update_mix` and `SirenSettings::problems()` all read `bus_names()`. `CueTable::problems()` is a convenience wrapper
 /// over `problems_with(&DEFAULT_BUSES)`, so it reports every cue on a custom bus as `UnknownBus`; an editor that draws
-/// `problems()` (the Cauldron's audio panel does) showed a false fault for every cue in such a project.
+/// `problems()` (the Dark Factory's audio panel does) showed a false fault for every cue in such a project.
 #[test]
 fn problems_in_reads_the_tables_own_buses() {
     use bevy_siren::BusLevel;

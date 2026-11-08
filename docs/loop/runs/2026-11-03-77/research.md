@@ -1,6 +1,6 @@
 # Iteration 77 — research: acoustic features, and which crate computes them
 
-The item is [#4](https://github.com/bevy-coven/bevy_siren/issues/4), a p0 ADR that blocks five other issues. Its
+The item is [#4](https://github.com/dark-incorporated/bevy_siren/issues/4), a p0 ADR that blocks five other issues. Its
 deliverable is `docs/adr/0003-acoustic-features.md`; this file is the evidence behind it.
 
 ## Sources

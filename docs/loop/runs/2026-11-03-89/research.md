@@ -1,6 +1,6 @@
 # Iteration 89 — research: spectral shape, and three features that cost more than they should
 
-The item is [#22](https://github.com/bevy-coven/bevy_siren/issues/22) — spectral centroid, rolloff and noise floor —
+The item is [#22](https://github.com/dark-incorporated/bevy_siren/issues/22) — spectral centroid, rolloff and noise floor —
 unblocked by ADR 0003 and now cheap to cost, because iteration 88 built the bench that measures what they add.
 
 ## Sources

@@ -11,7 +11,7 @@ Every page here is about one thing a game does with sound, the way `bevy_siren` 
   content-keyed index, a description becomes a ranked answer, and every result says why.
 - [The golden set](golden-set.md) — recall, precision and the similarity floor measured on 2 000 recordings people labelled,
   how to run it, how to grow it, and what it cannot say.
-- [The Cauldron](cauldron.md) — what `bevy_grimoire`'s audio panel reads and writes in
+- [The Dark Factory](dark-factory.md) — what `bevy_dark_factory`'s audio panel reads and writes in
   `<project>/family/bevy_siren.ron`.
 
 **Start with the tour**: `cargo run --example demo` plays nine scenes in about half a minute — one per page below — with a

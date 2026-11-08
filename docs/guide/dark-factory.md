@@ -1,6 +1,6 @@
-# The Cauldron: `<project>/family/bevy_siren.ron`
+# The Dark Factory: `<project>/family/bevy_siren.ron`
 
-`bevy_grimoire`'s audio panel hosts this crate as an optional family feature, and the file it edits is **this crate's
+`bevy_dark_factory`'s audio panel hosts this crate as an optional family feature, and the file it edits is **this crate's
 own types** — never a second schema:
 
 ```ron
@@ -53,7 +53,7 @@ ships is the file a person edits, and a field the crate adds is a field the pane
 The editor depends on this crate by git revision, never by path:
 
 ```toml
-bevy_siren = { git = "https://github.com/bevy-coven/bevy_siren", rev = "<sha>", features = ["serde"], optional = true }
+bevy_siren = { git = "https://github.com/dark-incorporated/bevy_siren", rev = "<sha>", features = ["serde"], optional = true }
 ```
 
 and a feature named after the crate, off by default, so a project that lists no family crate pays nothing.
@@ -61,7 +61,7 @@ and a feature named after the crate, off by default, so a project that lists no 
 ## The two-way street
 
 This crate is canonical: a change the editor needs is made **here**, in its own commit with its own test, requested as
-an issue on this repository labelled `consumer` and `consumer:bevy_grimoire`. The editor never patches, wraps or vendors
-a copy. The mirror image is in `bevy_grimoire`'s `.omp/commands/build-loop.md`: a sound need the editor cannot express
+an issue on this repository labelled `consumer` and `consumer:bevy_dark_factory`. The editor never patches, wraps or vendors
+a copy. The mirror image is in `bevy_dark_factory`'s `.omp/commands/build-loop.md`: a sound need the editor cannot express
 goes to this repository as an `S-NN` issue, and the editor item waits with `Needs: bevy_siren#N` until a commit here
 closes it, then moves its `rev` pin.

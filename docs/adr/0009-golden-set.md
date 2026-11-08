@@ -2,7 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-03
-- **Issue:** [#35](https://github.com/bevy-coven/bevy_siren/issues/35)
+- **Issue:** [#35](https://github.com/dark-incorporated/bevy_siren/issues/35)
 - **Supersedes:** nothing. **Depends on:** [0005](0005-models-and-licences.md) (what may ship), [0004](0004-vector-store.md) (the index it measures)
 - **Evidence:** [`loop/runs/2026-11-03-111/`](../loop/runs/2026-11-03-111/)
 

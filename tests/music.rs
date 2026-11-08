@@ -438,7 +438,7 @@ fn a_stinger_on_another_bus_is_still_refused() {
     assert!(log.iter().any(|l| l.contains("names bus `Effects`")), "{log:?}");
 }
 
-/// **A layer removed from the score stops its voice.** `MusicScore` is a resource a project and the Cauldron edit;
+/// **A layer removed from the score stops its voice.** `MusicScore` is a resource a project and the Dark Factory edit;
 /// `start_layers` used to only ever *add* layers, so a removed layer kept a looping voice playing forever — ownerless,
 /// because `retire_voices` skips loops by design. The score and the sound disagreed, and nothing said so.
 #[test]
@@ -848,7 +848,7 @@ fn a_score_reports_a_layer_gain_that_is_not_a_number() {
 /// **A queued change follows the score's tempo.** `When::NextBar` is documented as *"on the next bar, quantised with
 /// `next_boundary`"*, and `Pending` stored only the instant — so a change queued for 1.5 s at 160 bpm fired at 1.5 s after
 /// the score said **80**, where the bar is 3.0 s: the crossfade landed in the **middle** of a bar. A `MusicScore` is a
-/// resource a project and the Cauldron edit, so a tempo change while a change waits is the ordinary path.
+/// resource a project and the Dark Factory edit, so a tempo change while a change waits is the ordinary path.
 #[test]
 fn a_queued_change_follows_the_scores_tempo() {
     let mut app = app_with(

@@ -1,6 +1,6 @@
 # Iteration 82 — research: per-asset provenance, and the two ways a licence record lies
 
-The item is [#14](https://github.com/bevy-coven/bevy_siren/issues/14): *"Read and persist per-asset licence and source
+The item is [#14](https://github.com/dark-incorporated/bevy_siren/issues/14): *"Read and persist per-asset licence and source
 metadata."* p0, unblocked by ADR 0005 (#6) and iteration 81's index work.
 
 ## Sources

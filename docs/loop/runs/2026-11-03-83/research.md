@@ -1,6 +1,6 @@
 # Iteration 83 — research: the optional section, and why absence must survive a file
 
-Completes [#14](https://github.com/bevy-coven/bevy_siren/issues/14)'s two blocked criteria by implementing the
+Completes [#14](https://github.com/dark-incorporated/bevy_siren/issues/14)'s two blocked criteria by implementing the
 recommendation in `docs/loop/needs-decision/provenance-in-the-index.md`.
 
 ## Sources

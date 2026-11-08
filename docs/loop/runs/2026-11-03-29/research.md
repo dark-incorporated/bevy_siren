@@ -22,7 +22,7 @@ picture of a panel the code no longer draws, described in counts the picture doe
 ## Sources
 
 **S1. `AGENTS.md`, *"a feature is not done until its README line and, if visible, its GIF exist"*** — and this repository's
-own documentation rule points at `bevy-coven/.github/DOCUMENTATION.md`. A GIF that exists but is stale satisfies the
+own documentation rule points at `dark-incorporated/.github/DOCUMENTATION.md`. A GIF that exists but is stale satisfies the
 letter and not the rule.
 
 **S2. The skill's step 7** — *"A visible change also ships its picture … listed in `docs/media/README.md` with the command

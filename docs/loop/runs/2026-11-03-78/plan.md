@@ -2,7 +2,7 @@
 
 ## The item
 
-[#6](https://github.com/bevy-coven/bevy_siren/issues/6): *"ADR + licence audit: model distribution and every model's
+[#6](https://github.com/dark-incorporated/bevy_siren/issues/6): *"ADR + licence audit: model distribution and every model's
 licence."* **p0**, **blocked by nothing**, and it blocks **#10, #39, #14**. It is a document, so the disk that has
 blocked three consecutive iterations cannot stop it.
 

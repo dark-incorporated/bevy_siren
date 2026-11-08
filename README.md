@@ -6,7 +6,7 @@ Sound for Bevy 0.20 that decides *what* plays and *how loud*: cues with variants
 
 [![crates.io](https://img.shields.io/crates/v/bevy_siren.svg)](https://crates.io/crates/bevy_siren)
 [![docs.rs](https://docs.rs/bevy_siren/badge.svg)](https://docs.rs/bevy_siren)
-[![CI](https://github.com/bevy-coven/bevy_siren/actions/workflows/ci.yml/badge.svg)](https://github.com/bevy-coven/bevy_siren/actions/workflows/ci.yml)
+[![CI](https://github.com/dark-incorporated/bevy_siren/actions/workflows/ci.yml/badge.svg)](https://github.com/dark-incorporated/bevy_siren/actions/workflows/ci.yml)
 [![Bevy](https://img.shields.io/badge/bevy-0.20-blue.svg)](https://bevyengine.org)
 [![licence](https://img.shields.io/badge/licence-MIT%20OR%20Apache--2.0-blue.svg)](#who-and-licence)
 
@@ -75,7 +75,7 @@ From git, for changes not released yet:
 
 ```toml
 [dependencies]
-bevy_siren = { git = "https://github.com/bevy-coven/bevy_siren" }
+bevy_siren = { git = "https://github.com/dark-incorporated/bevy_siren" }
 ```
 
 Features: `serde` (the cue table, the mix table and the score as RON) and `mixer` (the crate's own summing graph, one
@@ -83,11 +83,11 @@ number per bus per frame). Both answer `Played`, `Refused` and `Voice` identical
 
 ## Try it
 
-**▶ [Listen to the three A/B pairs — 26 seconds](https://cdn.jsdelivr.net/gh/bevy-coven/bevy_siren@b47053755020a5a58e51f90f1ca4b54c96562a27/docs/media/demo/tour.mp4)**
+**▶ [Listen to the three A/B pairs — 26 seconds](https://cdn.jsdelivr.net/gh/dark-incorporated/bevy_siren@b47053755020a5a58e51f90f1ca4b54c96562a27/docs/media/demo/tour.mp4)**
 (577 KB MP4, served as `video/mp4` so a browser plays it in place), or `cargo run --example demo` for the crate working
 live in a window.
 
-[![A frame of the tour: a large B beside "vignette 1: variant selection", the sentence "A is one recording played ten times at a walk's cadence — a machine gun. B is the same cue with three recordings and a no-repeat window", two waveforms marked A and B, and their levels at −43.4 and −42.8 dBFS](https://cdn.jsdelivr.net/gh/bevy-coven/bevy_siren@b47053755020a5a58e51f90f1ca4b54c96562a27/docs/media/demo/tour-poster.png)](https://cdn.jsdelivr.net/gh/bevy-coven/bevy_siren@b47053755020a5a58e51f90f1ca4b54c96562a27/docs/media/demo/tour.mp4)
+[![A frame of the tour: a large B beside "vignette 1: variant selection", the sentence "A is one recording played ten times at a walk's cadence — a machine gun. B is the same cue with three recordings and a no-repeat window", two waveforms marked A and B, and their levels at −43.4 and −42.8 dBFS](https://cdn.jsdelivr.net/gh/dark-incorporated/bevy_siren@b47053755020a5a58e51f90f1ca4b54c96562a27/docs/media/demo/tour-poster.png)](https://cdn.jsdelivr.net/gh/dark-incorporated/bevy_siren@b47053755020a5a58e51f90f1ca4b54c96562a27/docs/media/demo/tour.mp4)
 
 *The tour, mid-`B`. Click to play.*
 
@@ -126,11 +126,11 @@ adds two deliberate mistakes so the `Problems` block does something.
 
 - **Name a sound once and let the crate choose the recording** — a `Cue` has variants, a gain, a pitch range, a repeat
   rule (`AvoidRepeat { avoid: 1 }` never plays the same variant twice in a row), a polyphony limit, a priority and a
-  spatial model. Every play answers with `Played` or `Refused`, never silence: [cues](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/cues.md).
+  spatial model. Every play answers with `Played` or `Refused`, never silence: [cues](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/cues.md).
 - **Mix in buses, not in sounds** — `Music`, `Effects`, `Ambience` and `Dialogue` out of the box, each with its own level,
   mute and voice cap; `Dialogue` ducks `Music` by 8 dB and `Effects` by 4 dB while a line plays, holding a quarter second
   and recovering over half a second. `SirenMix` is this frame's mix, one number per bus, for your own meter or a panel:
-  [buses](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/buses.md).
+  [buses](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/buses.md).
 - **Spend voices on what a player is listening to** — a full budget steals the lowest priority, then the oldest, and a cue
   at `UNSTEALABLE_PRIORITY` (music, a stinger, a line) is never taken; a request that cannot be made room in is
   `Refused { VoiceLimit }` with nothing spawned, so a game that says 32 voices gets 32.
@@ -138,34 +138,34 @@ adds two deliberate mistakes so the `Problems` block does something.
   `SirenSettings::seed`, so a capture, a replay and an A/B of an audio change are reproducible. **Any number is a good
   seed** (it is mixed before use), and **a play that cannot decide takes nothing from the stream**: a cue with an exact
   pitch and a pick whose only candidate is left move no other cue's choices
-  ([the seed](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/cues.md#the-seed)).
+  ([the seed](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/cues.md#the-seed)).
 - **Change the music on the bar** — `MusicScore` is the layers a track is made of and its tempo; `MusicLayers` moves their
   gains on the next beat or bar (`next_boundary` from tempo, no beat map needed), and a layer at −80 dB stays in the mix so
   every layer is phase-aligned. A `Stinger` is the exception: it arrives at once and ducks the music it plays over:
-  [music](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/music.md).
+  [music](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/music.md).
 - **Place a sound in the world** — `Play::cue("bang").at(position)` attenuates by the cue's `Attenuation` (`Inverse` at 4 m
   and rolloff 1 by default), refusing with `SpatiallyMute` when there is no `SpatialListener` rather than guessing.
   `.on(entity)` hangs the sound from an entity — it ends when the entity does, and a placed one follows it — and
   `.at(position)` stays a world position whatever the entity is:
-  [spatial](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/spatial.md).
-- **Ship the sound as data, and edit it in the Cauldron** — with `serde`, the cue table, the mix table and the score are
-  RON files; `bevy_grimoire`'s audio panel edits this crate's own types in `<project>/family/bevy_siren.ron`, never a
-  second schema: [cauldron](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/cauldron.md).
+  [spatial](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/spatial.md).
+- **Ship the sound as data, and edit it in the Dark Factory** — with `serde`, the cue table, the mix table and the score are
+  RON files; `bevy_dark_factory`'s audio panel edits this crate's own types in `<project>/family/bevy_siren.ron`, never a
+  second schema: [dark_factory](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/dark-factory.md).
 - **Describe a sound and find it, behind `semantic`** — a folder of audio becomes a content-keyed index, a description
   becomes a ranked answer through CLAP's own tokeniser and spectrogram, and every result carries the score that explains
   it and the asset's licence. Measured against two labelled libraries, honestly, including where it is weak:
-  [semantic](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/semantic.md),
-  [the golden set](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/golden-set.md).
+  [semantic](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/semantic.md),
+  [the golden set](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/golden-set.md).
   **Try it in one command**: `cargo run --release --features semantic --example similarity_demo -- <folder>` asks six ordinary
   descriptions and marks whether each found its class — **2 of 6 do**, and the four that miss return engine drones, because
   one class is near everything (the golden set: **22 of 47** descriptions put an engine first). It then shows the fix that is *not* shipped:
   normalising by each file's mean similarity to the other descriptions lifts hit@1 from **9 of 48 to 14 of 48**, the
-  direction measured at **31 % → 44.8 %** — [what a description finds, and why it often does not](https://github.com/bevy-coven/bevy_siren/blob/main/docs/media/similarity.png).
+  direction measured at **31 % → 44.8 %** — [what a description finds, and why it often does not](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/media/similarity.png).
 
-## Part of the Coven
+## Part of Dark Inc.
 
-`bevy_siren` is one of the [Bevy Coven](https://github.com/bevy-coven)'s small crates that each do one thing for a Bevy
-game and say what they do not own. Using it beside the editor is [the book](https://bevy-coven.github.io/)'s audio page.
+`bevy_siren` is one of the [Dark Inc.](https://github.com/dark-incorporated)'s small crates that each do one thing for a Bevy
+game and say what they do not own. Using it beside the editor is [the book](https://dark-incorporated.github.io/)'s audio page.
 
 ## Bevy compatibility
 
@@ -176,18 +176,18 @@ game and say what they do not own. Using it beside the editor is [the book](http
 ## Learn more
 
 - [docs.rs/bevy_siren](https://docs.rs/bevy_siren) — the API, every type documented.
-- [The guide](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/README.md) — one page per thing a game does
-  with sound: cues, buses, music, spatial, the Cauldron, the semantic layer.
-- [The design rules and their sources](https://github.com/bevy-coven/bevy_siren/blob/main/docs/research/siren.md).
-- [The examples](https://github.com/bevy-coven/bevy_siren/tree/main/examples) — `demo`, `quick_start`, `mixer`, `music`,
+- [The guide](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/README.md) — one page per thing a game does
+  with sound: cues, buses, music, spatial, the Dark Factory, the semantic layer.
+- [The design rules and their sources](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/research/siren.md).
+- [The examples](https://github.com/dark-incorporated/bevy_siren/tree/main/examples) — `demo`, `quick_start`, `mixer`, `music`,
   `budget`, `perfcheck`, and the semantic tools.
-- [The CHANGELOG](https://github.com/bevy-coven/bevy_siren/blob/main/CHANGELOG.md), and
-  [what each iteration did](https://github.com/bevy-coven/bevy_siren/blob/main/docs/loop/log.md).
+- [The CHANGELOG](https://github.com/dark-incorporated/bevy_siren/blob/main/CHANGELOG.md), and
+  [what each iteration did](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/loop/log.md).
 
 ## Who and licence
 
-Written by [C. Thomas Brittain](https://github.com/Ladvien) and the agents of the Coven. Issues and requests are at
-[bevy-coven/bevy_siren/issues](https://github.com/bevy-coven/bevy_siren/issues); contributing is the org's
-[`CONTRIBUTING.md`](https://github.com/bevy-coven/.github/blob/main/CONTRIBUTING.md).
+Written by [C. Thomas Brittain](https://github.com/Ladvien) and the agents of Dark Inc. Issues and requests are at
+[dark-incorporated/bevy_siren/issues](https://github.com/dark-incorporated/bevy_siren/issues); contributing is the org's
+[`CONTRIBUTING.md`](https://github.com/dark-incorporated/.github/blob/main/CONTRIBUTING.md).
 
 MIT OR Apache-2.0, at your option.

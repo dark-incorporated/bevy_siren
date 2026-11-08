@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.97.1"
 description = "Sound for Bevy games: a cue table as data, buses that duck, a voice budget, layered music on the bar, and a log of what played and why."
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/bevy-coven/bevy_siren"
+repository = "https://github.com/dark-incorporated/bevy_siren"
 keywords = ["bevy", "gamedev", "audio", "sound", "music"]
 categories = ["game-development", "multimedia::audio"]
 # `docs/` holds the still, the GIF and the research notes, so it is out of the package; the README is
@@ -75,7 +75,7 @@ required-features = ["semantic"]
 [features]
 default = []
 # `serde` on the cue table, the mix table and the music score, plus `from_ron`/`to_ron`: a project saves
-# them as data and the Cauldron edits them in `<project>/family/bevy_siren.ron`.
+# them as data and the Dark Factory edits them in `<project>/family/bevy_siren.ron`.
 serde = ["dep:serde", "dep:ron"]
 # Our own mixer on rodio: true per-bus summing, where a bus's gain is one number the frame writes.
 # Without it the crate plays through Bevy's `AudioPlayer` and applies bus gain per voice.
@@ -98,7 +98,7 @@ readme-example = []
 #
 # `serde_json` is the tool host's wire format (`semantic::server`, and the `siren-tools` binary): MCP is JSON-RPC 2.0, and
 # the spec's stdio transport is one JSON object per line. ADR 0006 puts the server in this crate behind this feature; the
-# argument for the dependency is in `tests/leaf.rs`. It is **not** `rmcp`, which `bevy_grimoire`'s own server uses: measured,
+# argument for the dependency is in `tests/leaf.rs`. It is **not** `rmcp`, which `bevy_dark_factory`'s own server uses: measured,
 # `rmcp` + `tokio` + `schemars` + `serde_json` is 58 crates in a probe and `serde_json` alone is 6, and this feature's work
 # is synchronous (`docs/loop/runs/2026-11-03-109/research.md`).
 semantic = ["dep:ort", "dep:rodio", "dep:rubato", "dep:ebur128", "dep:serde_json"]

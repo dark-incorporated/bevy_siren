@@ -7,11 +7,11 @@ description: One build iteration of the bevy_siren loop — pick the most valuab
 
 You are one iteration of a build loop on bevy_siren, a Bevy 0.20 audio crate published as 0.1.0: cues with variants,
 four buses (Ambience, Dialogue, Effects, Music), `Played` / refused messages, a `problems` report, and a mix table,
-wired into the Cauldron's audio panel in bevy_grimoire. Pick the single most valuable thing to build, ground it in the
+wired into the Dark Factory's audio panel in bevy_dark_factory. Pick the single most valuable thing to build, ground it in the
 literature, prove it by measurement and by looking, ship it, log it. Then stop. $ARGUMENTS
 
 "Valuable" means: a game developer gets audio that sounds right with little authoring, fails loudly when authored
-wrong, costs little to run, and can be heard and judged in the Cauldron without leaving the editor.
+wrong, costs little to run, and can be heard and judged in the Dark Factory without leaving the editor.
 
 ## Directory (every agent uses exactly this)
 
@@ -31,7 +31,7 @@ the iteration's number in `log.md` (so the newest is `-03` after `-02`, never a 
 ## 1. Orient
 
 Read `docs/loop/log.md`, `docs/loop/cues.yaml`, `CHANGELOG.md`, `git log --oneline -12`, open issues
-(`gh issue list -R bevy-coven/bevy_siren --state open`), and the README. Then run the baseline **and record exactly
+(`gh issue list -R dark-incorporated/bevy_siren --state open`), and the README. Then run the baseline **and record exactly
 what is already red**, in `runs/<dir>/eval.md` before anything else:
 
 ```sh
@@ -98,7 +98,7 @@ Rank by developer impact:
 2. **Missing core behaviour a game needs:** ducking and sidechain between buses, spatial attenuation, music transitions
    and layering, voice limiting and priority, no-immediate-repeat selection, pitch and gain randomisation, fades.
 3. **Authoring ergonomics:** the definitions file, error messages, the `problems` report, what a host must know.
-4. **Cauldron integration:** what the audio panel shows and lets you do.
+4. **Dark Factory integration:** what the audio panel shows and lets you do.
 5. **Performance, docs, polish.**
 
 **A refusal is the most valuable bug of all**, because it is silent: a cue that never plays and never says why is the
@@ -220,7 +220,7 @@ Then `runs/<dir>/plan.md`: the design, the modules touched, every new field on `
 - **Changes to the public API, the message types, or the definitions-file schema go to `docs/loop/needs-decision/`**
   as one markdown file: options, tradeoffs, a recommendation, and what each option costs a consumer. Do not decide
   them. The run continues with the rest of the item, or with the next item if the decision is the whole item.
-- **Consumer breakage is fixed in `bevy_grimoire`, as its own commit in that repo.** Do not touch its four known red
+- **Consumer breakage is fixed in `bevy_dark_factory`, as its own commit in that repo.** Do not touch its four known red
   palette tests (`a_person_finds_and_runs_a_command_in_the_palette`), which fail identically with the feature off.
 
 ## 5. Test
@@ -237,8 +237,8 @@ Then `runs/<dir>/plan.md`: the design, the modules touched, every new field on `
   is the crate's per-frame work or the audio thread's — the example measures the first, as an upper bound, because
   `update_mix` skips a voice whose gain did not move. A change must not slow a case it did not target by more than
   10 %.
-- The Cauldron's panel tests: `cargo test -p bevy_cauldron --features bevy_siren --test editor
-  audio_panel_reads_the_crates_file` in `~/bevy_grimoire`. Use `CARGO_TARGET_DIR=/tmp/grimoire-target` there and
+- The Dark Factory's panel tests: `cargo test -p bevy_dark_factory --features bevy_siren --test editor
+  audio_panel_reads_the_crates_file` in `~/bevy_dark_factory`. Use `CARGO_TARGET_DIR=/tmp/dark-factory-target` there and
   **remove it afterwards** — it is 14 GB.
 
 ## 6. Inspect it (a mandatory gate)
@@ -283,7 +283,7 @@ ffmpeg -nostats -i mix.wav -af ebur128=peak=true -f null - 2>&1 | tail -20
   not silent; that distinction is worth an iteration, so check it before reporting a cue as quiet.
 - **Bus plots:** plot a bus's gain over time as a **line** — an SVG written by a small script, not `showwavespic`,
   which draws audio and turns a gain curve into an unreadable blob. Mark the frame the duck fired.
-- **The panel:** `SIREN_SHOT` and `SIREN_SIZE` capture the Cauldron's audio panel — or `examples/mixer` when the change
+- **The panel:** `SIREN_SHOT` and `SIREN_SIZE` capture the Dark Factory's audio panel — or `examples/mixer` when the change
   is in the crate — at 1280×720 and 1920×1080, with a zoomed crop (`ffmpeg -vf crop=…,scale=…`) of the new control or
   label. A panel that needs the code explained has failed pass 3.
 
@@ -310,7 +310,7 @@ Verdicts are **GREAT, NOT YET, FAIL**; only GREAT passes. Any fix returns you to
 ## 7. Ship
 
 In this order: update the docs (`docs/guide/`, rustdoc, the README line, a `CHANGELOG.md` line with a `--sha`), commit,
-push, open a PR (`gh pr create -R bevy-coven/bevy_siren --fill`), merge it, `git pull --ff-only`.
+push, open a PR (`gh pr create -R dark-incorporated/bevy_siren --fill`), merge it, `git pull --ff-only`.
 
 A visible change also ships its picture: a still or GIF from `examples/mixer`, listed in `docs/media/README.md` with
 the command that regenerates it. A change nobody can see says `No clip:` and why, and names its test.

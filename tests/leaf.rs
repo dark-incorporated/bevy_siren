@@ -1,13 +1,13 @@
 //! **The crate boundary, enforced.**
 //!
-//! `bevy_siren` is the Coven's sound crate: a cue table as data, buses that duck, a voice budget, layered music
+//! `bevy_siren` is Dark Inc.'s sound crate: a cue table as data, buses that duck, a voice budget, layered music
 //! and a log. It takes `bevy` (a trimmed feature set), and behind its features `serde`/`ron` for the tables as
 //! data and `rodio` for its own mixer. It must never name a game, a game's camera, the editor that hosts it, or
 //! a schema crate that would make the editor a dependency.
 //!
 //! The source scan forbids more than crate names: `MainCamera` is there because a crate extracted from a game is
-//! tempted to name the game's camera, and the family has paid for that before. The editor (`bevy_grimoire`,
-//! `bevy_cauldron`) is there because the editor is a **consumer** of this crate, never the other way round.
+//! tempted to name the game's camera, and the family has paid for that before. The editor (`bevy_dark_factory`,
+//! `bevy_dark_factory`) is there because the editor is a **consumer** of this crate, never the other way round.
 
 use std::path::{Path, PathBuf};
 
@@ -44,7 +44,7 @@ use std::path::{Path, PathBuf};
 ///   a JSON codec is the one thing the server cannot do without; it names no engine and no game. **It is the smallest
 ///   choice that works**, measured in `runs/2026-11-03-109/research.md`: `serde_json` alone is **6 crates** in a probe
 ///   (`itoa`, `memchr`, `serde_core`, `serde_json`, `zmij`, and the probe), where the org's other server stack —
-///   `rmcp` with `tokio` and `schemars`, as `bevy_grimoire`'s own server uses — is **58**, a full async runtime around a
+///   `rmcp` with `tokio` and `schemars`, as `bevy_dark_factory`'s own server uses — is **58**, a full async runtime around a
 ///   host whose work (ONNX inference, an index scan) is synchronous and one request at a time. The protocol is five
 ///   methods, so the framing is written here and tested against the specification's own examples.
 ///
@@ -55,7 +55,7 @@ const ALLOWED_DEPS: &[&str] = &["bevy", "serde", "ron", "rodio", "ort", "rubato"
 /// Crate and type names that would mean the boundary has been crossed: a physics engine, the editor, a particular
 /// game, or a particular game's camera.
 const FORBIDDEN_DEP_MARKERS: &[&str] =
-    &["avian", "emerge", "sanctuary", "foundation_vs_slop", "MainCamera", "bevy_grimoire", "bevy_cauldron"];
+    &["avian", "emerge", "sanctuary", "foundation_vs_slop", "MainCamera", "bevy_dark_factory", "bevy_dark_factory"];
 
 fn crate_root() -> PathBuf {
     // Cargo runs a test binary with the cwd set to its own package root.

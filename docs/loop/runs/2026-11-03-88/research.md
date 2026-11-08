@@ -1,6 +1,6 @@
 # Iteration 88 — research: indexing throughput, and the fixture that hid it
 
-The item is [#36](https://github.com/bevy-coven/bevy_siren/issues/36), owed for three iterations while three costs were
+The item is [#36](https://github.com/dark-incorporated/bevy_siren/issues/36), owed for three iterations while three costs were
 added to `build` (loudness measurement, sidecar parsing, the path→hash join).
 
 ## Sources

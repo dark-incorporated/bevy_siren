@@ -2,7 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-03
-- **Issue:** [#8](https://github.com/bevy-coven/bevy_siren/issues/8)
+- **Issue:** [#8](https://github.com/dark-incorporated/bevy_siren/issues/8)
 - **Supersedes:** nothing. **Depends on:** [0006](0006-plugin-and-tool-server.md), [0004](0004-vector-store.md)
 
 ## The question

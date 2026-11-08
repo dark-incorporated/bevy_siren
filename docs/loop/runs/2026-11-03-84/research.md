@@ -1,6 +1,6 @@
 # Iteration 84 — research: a second optional section, and what a sentinel would have cost
 
-Completes [#21](https://github.com/bevy-coven/bevy_siren/issues/21)'s last criterion by implementing
+Completes [#21](https://github.com/dark-incorporated/bevy_siren/issues/21)'s last criterion by implementing
 `needs-decision/loudness-in-the-index.md`'s recommendation.
 
 ## Sources

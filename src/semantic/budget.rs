@@ -22,7 +22,7 @@ pub struct ModelCost {
     /// The weights on the device, in bytes.
     pub weights_bytes: u64,
     /// The context and workspace the runtime allocates beside the weights, in bytes. **Design default**: a CUDA
-    /// context is several hundred MB before any weights, and [#17](https://github.com/bevy-coven/bevy_siren/issues/17)
+    /// context is several hundred MB before any weights, and [#17](https://github.com/dark-incorporated/bevy_siren/issues/17)
     /// records that this must be replaced by a measurement on the target device.
     pub overhead_bytes: u64,
 }

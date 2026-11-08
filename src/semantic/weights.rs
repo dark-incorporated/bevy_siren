@@ -20,7 +20,7 @@
 //! # The reference page
 //!
 //! Every field here, its default, its effect at its extremes and the argument for it is written up in
-//! [`docs/guide/semantic-config.md`](https://github.com/bevy-coven/bevy_siren/blob/main/docs/guide/semantic-config.md),
+//! [`docs/guide/semantic-config.md`](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/semantic-config.md),
 //! which is the page a project edits against. The rustdoc below states each default beside its reason; the guide adds
 //! the worked example and the thresholds' interaction.
 //!

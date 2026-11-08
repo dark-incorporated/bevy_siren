@@ -474,8 +474,8 @@ No clip: the change is **which call the panel makes**, and every rendered cue is
 a sound. The evidence is `runs/2026-11-02-21/evidence/custom-buses.txt`: with a `Sfx` bus,
 `table.problems()` prints *"cue `gunshot` plays on bus `Sfx`, which the mix table does not have"* for a cue the crate
 **accepts**, and `table.problems_in(&settings)` prints nothing. Test:
-`tests/mix.rs::problems_in_reads_the_tables_own_buses`, plus the compiled doctest on `problems_in`. The Cauldron's audio
-panel now calls `problems_in(&read)`; its own commit is in `bevy_grimoire`.
+`tests/mix.rs::problems_in_reads_the_tables_own_buses`, plus the compiled doctest on `problems_in`. The Dark Factory's audio
+panel now calls `problems_in(&read)`; its own commit is in `bevy_dark_factory`.
 
 ## No clip: iteration 20, the report agrees with the mix about buses
 
@@ -701,7 +701,7 @@ SIREN_FRAMES=240 SIREN_SHOT=docs/media/mixer.png \
   cargo run --release --example mixer
 ```
 
-**The frames for the GIF**, then the palette command the Coven uses for every GIF (a per-clip palette, so the flat
+**The frames for the GIF**, then the palette command Dark Inc. uses for every GIF (a per-clip palette, so the flat
 panel greys do not band):
 
 ```sh

@@ -807,7 +807,7 @@ fn a_despawned_owner_stops_its_sound_and_says_so() {
 /// **A cue whose `avoid` is raised after its first play gets the wider window on the next play.**
 ///
 /// The picker for a cue is created on its **first** play and lives for the app's life. It used to keep that first
-/// play's capacity, so a table the Cauldron reloads with a larger `Repeat::AvoidRepeat { avoid }` was silently inert:
+/// play's capacity, so a table the Dark Factory reloads with a larger `Repeat::AvoidRepeat { avoid }` was silently inert:
 /// four variants at `avoid: 3` with a picker built at `1` gave the byte-identical sequence to `avoid: 1`.
 ///
 /// This is the end-to-end shape of that reload — one app, a cue whose `repeat` grows between two runs of plays.

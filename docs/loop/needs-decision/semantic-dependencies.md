@@ -6,7 +6,7 @@
 `bevy_siren` a sound crate rather than a framework. Semantic selection needs at least three more kinds of thing:
 **a decoder** (or a feature of the one it already has), **an ONNX runtime**, and **a way to persist an index**.
 
-Issue [#10](https://github.com/bevy-coven/bevy_siren/issues/10) exists to extend that list deliberately, before any
+Issue [#10](https://github.com/dark-incorporated/bevy_siren/issues/10) exists to extend that list deliberately, before any
 dependency lands. This file is the decision it needs, and it is a decision rather than an implementation detail because
 **each entry changes what a consumer's build costs** and because the list is a published promise.
 
@@ -14,7 +14,7 @@ The measured facts that narrow it:
 
 - [#2's spike](../../runs/2026-11-03-62/research.md) proved the CLAP audio tower exports exactly (cosine 1.000000000,
   39 standard operators), so an ONNX runtime is viable and a Python sidecar is not needed.
-- [#9](https://github.com/bevy-coven/bevy_siren/issues/9) proved the `semantic` feature adds **no** dependency today:
+- [#9](https://github.com/dark-incorporated/bevy_siren/issues/9) proved the `semantic` feature adds **no** dependency today:
   `cargo tree --edges normal` is 413 lines either way. So the list is still closed, and the question is what opens it.
 - `rodio` is **already** a dependency, behind `mixer`, with `wav` and `vorbis` enabled. It can decode. It cannot
   resample.
@@ -94,7 +94,7 @@ gap, and a real implementation must close it.
 
 ## Recommendation
 
-**Option B: `ort` plus `rubato`.** `ort` has landed ([#10](https://github.com/bevy-coven/bevy_siren/issues/10)), and
+**Option B: `ort` plus `rubato`.** `ort` has landed ([#10](https://github.com/dark-incorporated/bevy_siren/issues/10)), and
 `rubato` is measured above as a real resampler. `rodio` is ruled out by its own documentation, and Option C — a
 hand-rolled converter — for the same reason that made rodio unsuitable: this repository keeps paying for defects that
 produce a plausible number instead of a failure, and an aliased embedding is precisely that.
@@ -109,7 +109,7 @@ at the model's rate with its tone intact — the probe's numbers are the target.
 2. `ort`'s and any resampler's MSRV against this crate's floor of **1.97.1**, which is Bevy 0.20's floor rather than one
    above it.
 3. The platform story: `ort` must build on macOS arm64 and Linux x86_64+CUDA, and the semantic feature must build on a
-   runner with **no GPU** — that is the CI step [#9](https://github.com/bevy-coven/bevy_siren/issues/9) added.
+   runner with **no GPU** — that is the CI step [#9](https://github.com/dark-incorporated/bevy_siren/issues/9) added.
 
 ## What each option costs a consumer
 

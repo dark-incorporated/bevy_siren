@@ -1,6 +1,6 @@
 # Iteration 94 — research: tempo and key rules, and a tolerance derived from an estimator's uncertainty
 
-The item is the last two rules of [#27](https://github.com/bevy-coven/bevy_siren/issues/27), unblocked by iterations 91–93
+The item is the last two rules of [#27](https://github.com/dark-incorporated/bevy_siren/issues/27), unblocked by iterations 91–93
 which built the tempo estimator, the key detector, and the storage that produces both.
 
 ## Sources

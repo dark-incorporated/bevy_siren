@@ -43,7 +43,7 @@ pub const UNSTEALABLE_PRIORITY: u8 = 180;
 /// The mix table: the master level, the voice budget, the buses and their ducks.
 ///
 /// This is a [`Resource`] a game can insert, and — with the `serde` feature — a file it ships, because every
-/// field is plain data with a default. The Cauldron edits the crate's own type in
+/// field is plain data with a default. The Dark Factory edits the crate's own type in
 /// `<project>/family/bevy_siren.ron`; there is no second schema.
 #[derive(Resource, Clone, Debug, PartialEq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
@@ -275,7 +275,7 @@ impl SirenSettings {
 }
 
 impl SirenSettings {
-    /// The mix table read from RON: the file a project ships and the Cauldron edits in
+    /// The mix table read from RON: the file a project ships and the Dark Factory edits in
     /// `<project>/family/bevy_siren.ron`.
     #[cfg(feature = "serde")]
     pub fn from_ron(text: &str) -> Result<Self, String> {

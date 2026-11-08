@@ -2,7 +2,7 @@
 
 ## The item
 
-[#4](https://github.com/bevy-coven/bevy_siren/issues/4): *"ADR: acoustic feature extraction — which crates, and what
+[#4](https://github.com/dark-incorporated/bevy_siren/issues/4): *"ADR: acoustic feature extraction — which crates, and what
 lives in the sidecar."* Priority **p0**, labelled `epic:foundations`, and **nothing blocks it**. It in turn blocks
 **five** other issues (#21, #22, #23, #24, #25), which block #27, which blocks #40.
 

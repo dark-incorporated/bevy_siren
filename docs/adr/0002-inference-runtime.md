@@ -2,7 +2,7 @@
 
 - **Status:** accepted
 - **Date:** 2026-11-03
-- **Issue:** [#3](https://github.com/bevy-coven/bevy_siren/issues/3)
+- **Issue:** [#3](https://github.com/dark-incorporated/bevy_siren/issues/3)
 - **Evidence:** [#2's spike](../../loop/runs/2026-11-03-62/evidence/spike/clap-export.json)
 
 ## The question
@@ -12,7 +12,7 @@ promotion rule for the fallback?
 
 ## What was measured first
 
-[#2](https://github.com/bevy-coven/bevy_siren/issues/2) exported CLAP's audio tower and ran it in `onnxruntime` on an
+[#2](https://github.com/dark-incorporated/bevy_siren/issues/2) exported CLAP's audio tower and ran it in `onnxruntime` on an
 Apple M4. The numbers that decide this ADR:
 
 | | |
@@ -45,7 +45,7 @@ The reasoning is the measurements, not a preference:
 The spike proved dynamic batch does not work: `patch_embed` bakes the batch axis into a `Reshape` target shape, and
 declaring `dynamic_axes` does not reach it.
 
-**Decision for [#18](https://github.com/bevy-coven/bevy_siren/issues/18): export a ladder of batch sizes (1 and 8) and
+**Decision for [#18](https://github.com/dark-incorporated/bevy_siren/issues/18): export a ladder of batch sizes (1 and 8) and
 dispatch on what is left to embed**, rather than assuming one graph accepts any batch. Two files of 116.5 MB is 233 MB,
 which is acceptable; a third size needs a measurement to justify it.
 
@@ -102,5 +102,5 @@ A user who does not enable the `semantic` feature sees **no** change: the depend
 
 ## What would reverse this
 
-A model whose ONNX export is not exact, or whose licence audit ([](https://github.com/bevy-coven/bevy_siren/issues/6))
+A model whose ONNX export is not exact, or whose licence audit ([](https://github.com/dark-incorporated/bevy_siren/issues/6))
 leaves only a PyTorch-only option. Both are measured questions, not arguments.

@@ -1800,5 +1800,5 @@ The first release: sound for Bevy 0.20 as data, mixed in buses.
 - `examples/mixer` — the audio panel with its capture knobs, and `examples/music` — a scripted calm → combat → calm
   that checks every transition landed on a bar.
 
-[Unreleased]: https://github.com/bevy-coven/bevy_siren/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/bevy-coven/bevy_siren/releases/tag/v0.1.0
+[Unreleased]: https://github.com/dark-incorporated/bevy_siren/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/dark-incorporated/bevy_siren/releases/tag/v0.1.0

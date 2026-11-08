@@ -4,11 +4,11 @@ Sound for Bevy 0.20: a cue table as data, buses that duck, a voice budget that r
 changes on the bar, and a log of what played and why. Its design rules and their sources are in
 `docs/research/siren.md`.
 
-README and docs follow https://github.com/bevy-coven/.github/blob/main/DOCUMENTATION.md; a feature is not done until its README line and, if visible, its GIF exist.
+README and docs follow https://github.com/dark-incorporated/.github/blob/main/DOCUMENTATION.md; a feature is not done until its README line and, if visible, its GIF exist.
 
 ## Source of truth
 
-This repository, [`bevy-coven/bevy_siren`](https://github.com/bevy-coven/bevy_siren), is canonical. MIT OR Apache-2.0. A
+This repository, [`dark-incorporated/bevy_siren`](https://github.com/dark-incorporated/bevy_siren), is canonical. MIT OR Apache-2.0. A
 change a game or the editor needs is made **here**, in its own commit with its own test, and requested here as an issue
 labelled `consumer` and `consumer:<project>`; it is never patched into the consumer.
 
@@ -178,16 +178,16 @@ function between frames; a duck takes time since it fired; a gain curve is a lin
 
 ## The two-way street, both ways
 
-**A consumer that needs something files it here, and this loop builds it here.** A game or the Cauldron opens an issue
-on `bevy-coven/bevy_siren` labelled `enhancement` (or `bug`), `consumer` and `consumer:<project>`, titled `S-NN:
+**A consumer that needs something files it here, and this loop builds it here.** A game or the Dark Factory opens an issue
+on `dark-incorporated/bevy_siren` labelled `enhancement` (or `bug`), `consumer` and `consumer:<project>`, titled `S-NN:
 <what>` with the next free `NN` after the highest `S-` title, whose body says why, the proposed API, the edge cases,
 and an acceptance a test in this repository can prove. An open `consumer` issue is taken right after bug issues and
 ahead of the owner's focus; the fix is made here, in its own commit with its own test, as the general form (a project
 is the example, never a name in the API), and the issue is closed only by that commit's `Fixes #N`.
 
 **This crate's own needs go the other way.** When a cue, a bus rule, a music feature or a field of `SirenSettings`
-cannot do what the Cauldron's audio panel needs, the request is filed on `bevy-coven/bevy_grimoire` labelled
-`enhancement`, `consumer` and `consumer:bevy_siren`, and the editor item waits with `Needs: bevy_grimoire#N`. Never
+cannot do what the Dark Factory's audio panel needs, the request is filed on `dark-incorporated/bevy_dark_factory` labelled
+`enhancement`, `consumer` and `consumer:bevy_siren`, and the editor item waits with `Needs: bevy_dark_factory#N`. Never
 patch, wrap or vendor the editor here.
 
 Both directions carry the "recommend, record, proceed" rule and the `assumed-decision` label: an unanswered design

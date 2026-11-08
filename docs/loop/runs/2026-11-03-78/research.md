@@ -1,6 +1,6 @@
 # Iteration 78 — research: model licences, and what a game toolchain may ship
 
-The item is [#6](https://github.com/bevy-coven/bevy_siren/issues/6): *"ADR + licence audit: model distribution and
+The item is [#6](https://github.com/dark-incorporated/bevy_siren/issues/6): *"ADR + licence audit: model distribution and
 every model's licence."* p0, nothing blocks it, blocks #10, #39 and #14. Deliverable:
 `docs/adr/0005-models-and-licences.md`.
 

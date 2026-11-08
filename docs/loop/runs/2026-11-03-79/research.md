@@ -1,6 +1,6 @@
 # Iteration 79 — research: the vector store, sized and timed rather than guessed
 
-The item is [#5](https://github.com/bevy-coven/bevy_siren/issues/5): *"ADR: vector index and metadata store."* p0,
+The item is [#5](https://github.com/dark-incorporated/bevy_siren/issues/5): *"ADR: vector index and metadata store."* p0,
 nothing blocks it, blocks #10 and #15.
 
 ## Sources

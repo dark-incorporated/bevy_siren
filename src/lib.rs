@@ -67,7 +67,7 @@
 //! # Features
 //!
 //! - `serde` — `Serialize`/`Deserialize` on the cue table, the mix table and the score, with `from_ron` and
-//!   `to_ron`: a project ships its sound as data and the Cauldron edits it in
+//!   `to_ron`: a project ships its sound as data and the Dark Factory edits it in
 //!   `<project>/family/bevy_siren.ron`.
 //! - `mixer` — the crate's own mixer on `rodio`: one summing graph for the game, where a bus's gain is one
 //!   number the frame writes and the audio thread does the summing. Without it the crate plays through Bevy's

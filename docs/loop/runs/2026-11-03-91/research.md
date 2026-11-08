@@ -1,6 +1,6 @@
 # Iteration 91 — research: tempo, and a threshold whose unit was wrong
 
-The item is [#24](https://github.com/bevy-coven/bevy_siren/issues/24): a tempo estimate with a **stated accuracy floor**.
+The item is [#24](https://github.com/dark-incorporated/bevy_siren/issues/24): a tempo estimate with a **stated accuracy floor**.
 
 ## Sources
 
