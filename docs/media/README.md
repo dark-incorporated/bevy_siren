@@ -572,7 +572,7 @@ written to a sink moved — the bug lived in `SirenMix`, the readable copy the p
 is `tests/mix.rs::{a_bus_that_left_the_table_leaves_the_mix, an_empty_bus_list_still_means_the_crates_four}` (both fail
 on the unfixed tree) and `runs/2026-11-02-10/perf.md`'s probe pairs.
 
-A capture that *would* show it: the panel with a project whose `family/bevy_siren.ron` lists two buses while a previous
+A capture that *would* show it: the panel with a project whose `family/bevy_siren/SirenSettings.ron` lists two buses while a previous
 scene's four were in the mix — the stale rows would draw with old levels. `examples/mixer` never swaps its table, which
 is why no still exists.
 

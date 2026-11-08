@@ -12,7 +12,7 @@ Every page here is about one thing a game does with sound, the way `bevy_siren` 
 - [The golden set](golden-set.md) — recall, precision and the similarity floor measured on 2 000 recordings people labelled,
   how to run it, how to grow it, and what it cannot say.
 - [The Dark Factory](dark-factory.md) — what `bevy_dark_factory`'s audio panel reads and writes in
-  `<project>/family/bevy_siren.ron`.
+  `<project>/family/bevy_siren/`.
 
 **Start with the tour**: `cargo run --example demo` plays nine scenes in about half a minute — one per page below — with a
 panel showing the crate's own mix, music state and log. `examples/demo_render` writes the same scenes as WAVs plus a

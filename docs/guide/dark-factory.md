@@ -1,37 +1,39 @@
-# The Dark Factory: `<project>/family/bevy_siren.ron`
+# The Dark Factory: `<project>/family/bevy_siren/`
 
-`bevy_dark_factory`'s audio panel hosts this crate as an optional family feature, and the file it edits is **this crate's
-own types** — never a second schema:
+`bevy_dark_factory`'s audio panel hosts this crate as an optional family feature, and the files it reads are **this
+crate's own types**, one file per type — never a second schema. The mix table is a settings resource,
+`family/bevy_siren/SirenSettings.ron`:
 
 ```ron
 (
-    settings: (
-        master_db: 0.0,
-        max_voices: 32,
-        buses: [
-            (name: "Music", gain_db: -2.0),
-            (name: "Effects", max_voices: 16),
-            (name: "Ambience", gain_db: -6.0),
-            (name: "Dialogue", max_voices: 2),
-        ],
-        ducks: [
-            (source: "Dialogue", target: "Music", by_db: -8.0, hold_s: 0.25, fade_s: 0.6),
-        ],
-    ),
-    cues: (
-        cues: [
-            (name: "footstep.grass", sounds: [(sound: "step_01"), (sound: "step_02")], gain_db: -4.0),
-        ],
-    ),
-    score: (
-        layers: [(name: "calm", cue: "track.calm")],
-        tempo_bpm: 100.0,
-    ),
+    master_db: 0.0,
+    max_voices: 32,
+    buses: [
+        (name: "Music", gain_db: -2.0),
+        (name: "Effects", max_voices: 16),
+        (name: "Ambience", gain_db: -6.0),
+        (name: "Dialogue", max_voices: 2),
+    ],
+    ducks: [
+        (source: "Dialogue", target: "Music", by_db: -8.0, hold_s: 0.25, fade_s: 0.6),
+    ],
 )
 ```
 
-The panel writes `SirenSettings`, `CueTable` and `MusicScore` through their own `serde` derives, so the file a project
-ships is the file a person edits, and a field the crate adds is a field the panel reads without a migration.
+and the cue table is a data file beside it, `family/bevy_siren/CueTable.ron`:
+
+```ron
+(
+    cues: [
+        (name: "footstep.grass", sounds: [(sound: "step_01"), (sound: "step_02")], gain_db: -4.0),
+    ],
+)
+```
+
+`SirenSettings` and `ReverbSettings` meet the family's machine plate (rule 3: `Reflect`, `Default` and the serde
+reflect pair), so the editor and a game's `BlueprintLivePlugin` apply `SirenSettings.ron` to the running resource by
+reflection, and a field the crate adds is a field they read without a migration. `CueTable` is read through its own
+`serde` derive.
 
 ## What the panel reads
 
@@ -43,7 +45,7 @@ ships is the file a person edits, and a field the crate adds is a field the pane
 
 ## What the panel writes
 
-- An edit to a bus, a duck, a cue or a layer: the same RON file, through `to_ron`.
+- An edit to a bus or a duck: one `family_set` on `SirenSettings.ron`; an edit to a cue: `CueTable.ron`, through `to_ron`.
 - An **Audition** on the selected cue: `Play::cue(name)`, which the panel's own log then shows as `Played` or
   `Refused` — the panel hears through the same door a game does.
 - A settings change is a `Resource` write, so the running editor's own mix follows the panel while it is open.

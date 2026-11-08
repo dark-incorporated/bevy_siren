@@ -149,7 +149,7 @@ adds two deliberate mistakes so the `Problems` block does something.
   `.at(position)` stays a world position whatever the entity is:
   [spatial](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/spatial.md).
 - **Ship the sound as data, and edit it in the Dark Factory** — with `serde`, the cue table, the mix table and the score are
-  RON files; `bevy_dark_factory`'s audio panel edits this crate's own types in `<project>/family/bevy_siren.ron`, never a
+  RON files; `bevy_dark_factory`'s audio panel edits this crate's own types in `<project>/family/bevy_siren/`, never a
   second schema: [dark_factory](https://github.com/dark-incorporated/bevy_siren/blob/main/docs/guide/dark-factory.md).
 - **Describe a sound and find it, behind `semantic`** — a folder of audio becomes a content-keyed index, a description
   becomes a ranked answer through CLAP's own tokeniser and spectrogram, and every result carries the score that explains
