@@ -65,6 +65,12 @@ required-features = ["semantic"]
 name = "goldenbench"
 required-features = ["semantic"]
 
+# The similarity demo loads the model like the examples above: without `required-features`, a build that lacks
+# `semantic` (CI's `cargo build --examples`) fails on its `use bevy_siren::semantic::…` lines.
+[[example]]
+name = "similarity_demo"
+required-features = ["semantic"]
+
 # ADR 0006's tool server: one `[[bin]]` in this crate, behind `semantic`. `required-features` is what makes
 # `cargo build` without the feature build no binary (`#28`'s fourth criterion), asserted by `tests/semantic_server.rs`.
 [[bin]]
