@@ -33,6 +33,8 @@ pub mod ask;
 pub mod budget;
 pub mod buffer;
 pub mod chunk;
+#[cfg(all(test, feature = "semantic"))]
+mod ci;
 pub mod decode;
 pub mod ensemble;
 pub mod eval;

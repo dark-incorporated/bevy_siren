@@ -1,2 +1,4 @@
 /target
 Cargo.lock
+# `tools/fetch_onnxruntime.sh` writes here when a developer runs it as its usage line shows.
+.onnxruntime/
