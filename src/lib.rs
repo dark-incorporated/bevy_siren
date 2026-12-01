@@ -91,6 +91,7 @@
 
 use bevy::prelude::*;
 
+mod ci;
 pub mod cue;
 pub mod library;
 pub mod log;

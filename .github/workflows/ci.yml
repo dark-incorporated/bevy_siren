@@ -42,6 +42,19 @@ jobs:
       - name: Build with only the declared features
         run: cargo build
 
+      # **The one external program the suite runs.** `tests/demo.rs` shells out to `ffprobe` to hold the shipped tour
+      # video to H.264, AAC, 720p and about a minute; no Rust dependency provides that, so the runner image is its only
+      # source. Without this step a runner that lacks it fails as `ffprobe: Os { code: 2, kind: NotFound }` inside a
+      # Bevy test and every later step of the job is skipped (that is what happened from 2026-11-04 to 2026-12-01,
+      # #50). The tool comes from `home-cloud`'s runner image; nothing here installs it, and a runner without it stops
+      # with this line rather than a panic.
+      - name: Check ffprobe
+        run: |
+          command -v ffprobe || {
+            echo "ffprobe is missing: this job needs the runner image in home-cloud, whose Containerfile installs ffmpeg (#50)"
+            exit 1
+          }
+
       # Includes tests/leaf.rs (the boundary ratchet) and every other file in tests/, which are modules of the one
       # `all` binary.
       - name: Test
@@ -63,6 +76,19 @@ jobs:
       # The examples need a window at run time, not build time, so building them is the check that fits in CI.
       - name: Build examples
         run: cargo build --examples
+
+      # **`ort-sys` caches the absolute path it extracted a downloaded ONNX Runtime into, and this runner cannot keep
+      # the directory that path names.** The container is fresh per job while `CARGO_TARGET_DIR` is not, so the second
+      # job of a slot replays `rustc-link-search=native=/home/runner/.cache/ort.pyke.io/dfbin/…`, finds nothing there,
+      # and `cargo build --features semantic` dies `could not find native static library `onnxruntime`` (#51). Fetching
+      # the archive into the job's own workspace and naming it with `ORT_LIB_LOCATION` takes `ort-sys`'s
+      # user-provided branch, which is checked before its download and does not depend on a cache the job cannot see.
+      # `tools/fetch_onnxruntime.sh` holds the URL and the hash, from `ort-sys`'s own `dist.tsv` for the pinned version;
+      # `src/semantic/ci.rs` holds this step and `Build (semantic)` in this order.
+      - name: Fetch ONNX Runtime
+        run: |
+          lib=$(tools/fetch_onnxruntime.sh "$RUNNER_TEMP/onnxruntime")
+          echo "ORT_LIB_LOCATION=$lib" >> "$GITHUB_ENV"
 
       # **The semantic feature builds on a machine with no GPU.** That is the whole contract of the feature: it
       # adds retrieval, never a device requirement. If this step ever needs a CUDA toolkit or a driver, `S-09`'s

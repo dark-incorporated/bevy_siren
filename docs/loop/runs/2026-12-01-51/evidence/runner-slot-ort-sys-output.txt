@@ -1,0 +1,2 @@
+cargo:rustc-link-search=native=/home/runner/.cache/ort.pyke.io/dfbin/x86_64-unknown-linux-gnu/02aac0d3b4927026292088986d7a377c657c88761b1c068be217a67b35447678
+cargo:rustc-link-lib=static=onnxruntime
