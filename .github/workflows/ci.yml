@@ -42,6 +42,19 @@ jobs:
       - name: Build with only the declared features
         run: cargo build
 
+      # **The one external program the suite runs.** `tests/demo.rs` shells out to `ffprobe` to hold the shipped tour
+      # video to H.264, AAC, 720p and about a minute; no Rust dependency provides that, so the runner image is its only
+      # source. Without this step a runner that lacks it fails as `ffprobe: Os { code: 2, kind: NotFound }` inside a
+      # Bevy test and every later step of the job is skipped (that is what happened from 2026-11-04 to 2026-12-01,
+      # #50). The tool comes from `home-cloud`'s runner image; nothing here installs it, and a runner without it stops
+      # with this line rather than a panic.
+      - name: Check ffprobe
+        run: |
+          command -v ffprobe || {
+            echo "ffprobe is missing: this job needs the runner image in home-cloud, whose Containerfile installs ffmpeg (#50)"
+            exit 1
+          }
+
       # Includes tests/leaf.rs (the boundary ratchet) and every other file in tests/, which are modules of the one
       # `all` binary.
       - name: Test
